@@ -1,0 +1,285 @@
+/* ============================
+   PROJECT SECTION — RESPONSIVE
+   Replace your old project CSS with this block
+============================ */
+
+:root{
+  --bg: #000;
+  --text: #fff;
+  --container-max: 1400px;
+  --pad-vertical: clamp(80px, 12vh, 150px);
+  --pad-horizontal: clamp(16px, 4vw, 200px);
+}
+
+/* safe box-sizing (if not global) */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+.project-section {
+  background: var(--bg);
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+  padding: var(--pad-vertical) var(--pad-horizontal);
+}
+
+/* subtle overlay */
+.project-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* center + max width */
+.project-inner {
+  width: calc(100% - (var(--pad-horizontal) * 2));
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* top row: title + button */
+.project-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+  position: relative;
+}
+
+/* kicker */
+.kicker {
+  grid-column: 1 / 2;
+  color: #cfcfcf;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* responsive title */
+.project-title {
+  grid-column: 1 / 2;
+  font-size: clamp(32px, 6.5vw, 92px);
+  line-height: 0.95;
+  font-weight: 900;
+  color: #fff;
+  margin: 0;
+  text-transform: uppercase;
+  text-shadow:
+    0 6px 14px rgba(0,0,0,0.7),
+    0 0 40px rgba(255,255,255,0.06);
+  -webkit-font-smoothing: antialiased;
+  word-break: break-word;
+}
+
+/* CTA button */
+.project-btn {
+  grid-column: 2 / 3;
+  justify-self: end;
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 40px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.project-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* visual area: flexible layout */
+.project-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 10px;
+  flex-wrap: nowrap;
+}
+
+/* main image wrapper — flexible and responsive */
+.main-wrap {
+  flex: 1 1 640px; /* grow | shrink | base */
+  max-width: 920px;
+  width: 100%;
+  box-shadow: 0 40px 90px rgba(0,0,0,0.7);
+  overflow: hidden;
+  border-radius: 10px;
+  min-width: 220px;
+}
+
+.main-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  filter: contrast(0.95);
+}
+
+/* mirror stacks (decorative) */
+.mirror-stack {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: flex-start;
+  width: auto;
+  opacity: 0.95;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mirror-stack.left  { margin-right: -28px; }
+.mirror-stack.right { margin-left:  -28px; }
+
+.mirror-tile {
+  width: 34px;
+  height: 140px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 2px;
+  filter: blur(3px) brightness(0.45);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+  opacity: 0.9;
+  transform-origin: center;
+  transition: transform .22s ease, opacity .22s ease, filter .22s ease;
+}
+
+/* staged sizes for depth */
+.mirror-stack .mirror-tile:nth-child(1) {
+  transform: translateY(0) scaleY(1);
+  opacity: 0.95;
+  height: 150px;
+  filter: blur(2px) brightness(0.55);
+}
+.mirror-stack .mirror-tile:nth-child(2) {
+  transform: translateY(6px) scaleY(0.98);
+  opacity: 0.72;
+  height: 200px;
+  filter: blur(3px) brightness(0.45);
+}
+.mirror-stack .mirror-tile:nth-child(3) {
+  transform: translateY(12px) scaleY(0.96);
+  opacity: 0.56;
+  height: 250px;
+  filter: blur(4px) brightness(0.38);
+}
+
+/* left/right offsets */
+.mirror-stack.left  .mirror-tile:nth-child(1)  { transform: translateX(-6px)  translateY(0)  scaleY(1); }
+.mirror-stack.left  .mirror-tile:nth-child(2)  { transform: translateX(-10px) translateY(6px)  scaleY(0.98); }
+.mirror-stack.left  .mirror-tile:nth-child(3)  { transform: translateX(-14px) translateY(12px) scaleY(0.96); }
+
+.mirror-stack.right .mirror-tile:nth-child(1)  { transform: translateX(6px)   translateY(0)  scaleY(1); }
+.mirror-stack.right .mirror-tile:nth-child(2)  { transform: translateX(10px)  translateY(6px)  scaleY(0.98); }
+.mirror-stack.right .mirror-tile:nth-child(3)  { transform: translateX(14px)  translateY(12px) scaleY(0.96); }
+
+/* hover polish */
+.project-visual:hover .mirror-tile {
+  filter: blur(2px) brightness(0.55);
+}
+.project-visual:hover .mirror-stack .mirror-tile:nth-child(1) {
+  transform: translateY(0) scaleY(1.02);
+  opacity: 1;
+}
+
+/* ===== Responsive breakpoints ===== */
+
+/* Large desktops — slightly reduce horizontal padding */
+@media (max-width: 1400px) {
+  .project-section {
+    padding-left: clamp(40px, 6vw, 160px);
+    padding-right: clamp(40px, 6vw, 160px);
+  }
+}
+
+/* Medium screens — make the main image larger relative to mirrors */
+@media (max-width: 992px) {
+  .project-section {
+    padding: clamp(80px, 10vh, 120px) clamp(24px, 6vw, 80px);
+  }
+
+  .project-top {
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .main-wrap {
+    flex: 1 1 560px;
+    max-width: 740px;
+  }
+
+  .mirror-tile { width: 30px; height: 110px; }
+  .mirror-stack.left { margin-right: -20px; }
+  .mirror-stack.right { margin-left: -20px; }
+}
+
+/* Tablets & small laptops — stack title/button and visual vertically */
+@media (max-width: 768px) {
+  .project-section {
+    padding: clamp(60px, 8vh, 80px) clamp(18px, 6vw, 40px);
+  }
+
+  .project-top {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .project-btn {
+    justify-self: center;
+    padding: 12px 28px;
+    margin-top: 8px;
+  }
+
+  .project-visual {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .main-wrap {
+    width: 100%;
+    max-width: 720px;
+    flex-basis: 100%;
+    min-width: 200px;
+  }
+
+  /* hide mirrors on small screens to avoid overflow */
+  .mirror-stack { display: none; }
+}
+
+/* Mobile phones — tighter spacing and font scaling */
+@media (max-width: 480px) {
+  .project-section {
+    padding: clamp(40px, 6vh, 60px) clamp(12px, 4vw, 24px);
+  }
+
+  .project-title {
+    font-size: clamp(22px, 9.5vw, 40px);
+    line-height: 1.05;
+  }
+
+  .project-btn {
+    padding: 10px 20px;
+    font-size: 15px;
+    border-radius: 32px;
+  }
+
+  .main-wrap {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    border-radius: 8px;
+  }
+}
+
+/* very small phones */
+@media (max-width: 360px) {
+  .project-title { font-size: clamp(20px, 11.5vw, 34px); }
+  .project-section { padding: clamp(30px, 6vh, 48px) clamp(10px, 4vw, 18px); }
+}

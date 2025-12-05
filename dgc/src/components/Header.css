@@ -1,0 +1,264 @@
+/* ============================
+   HEADER CSS (Responsive with hamburger)
+============================ */
+
+:root {
+  --bg: #000;
+  --accent: #d82626;
+  --max-width: 1400px;
+  --gutter: 28px;
+}
+
+/* reset box sizing if not global */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* fixed header wrapper */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background: var(--bg);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+
+/* inner layout */
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  position: relative;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logo-text {
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+  padding: 6px 8px;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 6;
+}
+
+.logo-bracket.left,
+.logo-bracket.right {
+  width: 18px;
+  height: 18px;
+  position: relative;
+  display: block;
+  z-index: 5;
+}
+
+.logo-bracket.left::before,
+.logo-bracket.left::after,
+.logo-bracket.right::before,
+.logo-bracket.right::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  opacity: 0.95;
+}
+
+.logo-bracket.left::before { left: 0; top: 2px; width: 2px; height: 12px; }
+.logo-bracket.left::after  { left: 2px; top: 0; width: 12px; height: 2px; }
+.logo-bracket.right::before { right: 0; bottom: 2px; width: 2px; height: 12px; }
+.logo-bracket.right::after  { right: 2px; bottom: 0; width: 12px; height: 2px; }
+
+.logo-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-left: 4px;
+  box-shadow: 0 0 8px rgba(216, 38, 38, 0.25);
+  position: relative;
+  top: -8px;
+}
+
+/* Desktop nav (hidden on small screens) */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 150px;
+}
+
+.main-nav a {
+  color: #f4f4f4;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+  padding: 6px 2px;
+  transition: opacity .12s ease, transform .12s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+  opacity: 0.85;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Desktop contact */
+.desktop-contact { display: flex; align-items: center; gap: 8px; }
+
+.contact-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(216,38,38,0.2);
+}
+
+/* Hamburger button (mobile) — hidden on desktop */
+.menu-button {
+  display: none;
+  background: transparent;
+  border: none;
+  padding: 6px;
+  margin-left: 12px;
+  cursor: pointer;
+  transition: transform .12s ease;
+  align-items: center;
+  justify-content: center;
+}
+
+/* hamburger bars are SVG rects styled via CSS for animation */
+.hamburger .bar {
+  fill: #fff;
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+/* open state */
+.menu-button.open .hamburger .top {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-button.open .hamburger .mid {
+  opacity: 0;
+}
+.menu-button.open .hamburger .bot {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* MOBILE MENU (hidden by default) */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* backdrop (click to close) */
+.mobile-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  opacity: 0;
+  transition: opacity .22s ease;
+  border: none;
+  pointer-events: none;
+}
+
+/* sliding panel */
+.mobile-menu-inner {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: min(360px, 86%);
+  max-width: 420px;
+  background: #0b0b0b;
+  box-shadow: -20px 0 40px rgba(0,0,0,0.6);
+  transform: translateX(110%);
+  transition: transform .28s cubic-bezier(.2,.9,.2,1);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  pointer-events: auto;
+}
+
+/* mobile nav inside panel */
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mobile-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 10px 6px;
+}
+
+/* contact & close in panel */
+.mobile-contact a {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: #fff;
+  color: #000;
+  border-radius: 30px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mobile-close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  text-decoration: underline;
+  margin-top: auto;
+  cursor: pointer;
+  padding: 10px 4px;
+}
+
+/* OPEN state */
+.mobile-menu.is-open .mobile-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mobile-menu.is-open .mobile-menu-inner {
+  transform: translateX(0);
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1100px) {
+  .main-nav {
+    gap: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  .main-nav {
+    display: none;
+  }
+  .desktop-contact { display: none; }
+  .menu-button {
+    display: inline-flex;
+  }
+  .logo-text { font-size: 18px; }
+}
+
+/* Focus & accessibility */
+a:focus, button:focus { outline: 3px solid rgba(255,255,255,0.06); outline-offset: 3px; border-radius: 6px; }

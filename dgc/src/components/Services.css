@@ -1,0 +1,214 @@
+/* Responsive Services section */
+
+:root{
+  --bg: #0a0a0a;
+  --card-border: #222;
+  --text: #fff;
+  --muted: 0.8;
+  --padding-large: 150px;
+}
+
+/* make sizing predictable */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+.services-section {
+  background-color: var(--bg);
+  /* background-image: url("/noise.png"); */
+  background-size: 300px;
+  background-repeat: repeat;
+  color: var(--text);
+  padding: var(--padding-large) 200px;
+}
+
+/* container to center content and limit width */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header area */
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  margin-bottom: 70px;
+}
+
+/* small title */
+.small-title {
+  font-size: 14px;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+/* main title: use clamp for responsive scaling */
+.main-title {
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 800;
+  line-height: 1.05;
+  margin: 0;
+}
+
+/* description on the right */
+.services-description {
+  width: 35%;
+  font-size: 15px;
+  opacity: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* grid of cards - use flex so it naturally wraps on small screens */
+.services-grid {
+  display: flex;
+  gap: 30px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+/* single service card */
+.service-card {
+  border: 1px solid var(--card-border);
+  padding: 40px 30px;
+  width: calc(33.333% - 20px); /* three columns with gap compensation */
+  background: rgba(0, 0, 0, 0.4);
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+}
+
+.service-card:hover {
+  border-color: red;
+  background: rgba(255, 0, 0, 0.06);
+}
+
+/* icon box - center icon and make it responsive */
+.icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.icon-box img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+  display: block;
+  object-fit: contain;
+}
+
+/* card text */
+.service-title {
+  font-size: 22px;
+  margin: 10px 0 16px 0;
+}
+
+.service-text {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: var(--muted);
+  margin-top: auto; /* push text to bottom if space allows */
+}
+
+/* ===== Media Queries ===== */
+
+/* Large tablets & small desktops */
+@media (max-width: 1200px) {
+  .services-section {
+    padding-left: 100px;
+    padding-right: 100px;
+  }
+
+  .services-description {
+    width: 40%;
+    font-size: 15px;
+  }
+
+  .service-card {
+    width: calc(50% - 15px); /* two columns */
+  }
+}
+
+/* Tablets and large phones */
+@media (max-width: 900px) {
+  .services-section {
+    padding: 80px 40px;
+  }
+
+  .services-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .services-description {
+    width: 100%;
+    font-size: 15px;
+  }
+
+  .service-card {
+    width: calc(50% - 15px); /* 2 columns on wider phones */
+    padding: 28px 20px;
+    min-height: 220px;
+  }
+
+  .main-title { line-height: 1.05; }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+  .services-section {
+    padding: 50px 20px;
+  }
+
+  .services-header {
+    gap: 16px;
+  }
+
+  .main-title {
+    font-size: 34px;
+  }
+
+  .small-title {
+    font-size: 12px;
+  }
+
+  .services-description {
+    font-size: 14px;
+  }
+
+  .services-grid {
+    gap: 18px;
+  }
+
+  .service-card {
+    width: 100%;
+    padding: 20px;
+    border-radius: 8px;
+  }
+
+  .icon-box img {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 16px;
+  }
+
+  .service-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .service-text {
+    font-size: 14px;
+  }
+}
+
+/* small polish for very small screens */
+@media (max-width: 360px) {
+  .main-title { font-size: 30px; }
+  .services-section { padding: 40px 12px; }
+}

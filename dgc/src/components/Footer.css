@@ -1,0 +1,160 @@
+/* Footer.css - Responsive version */
+
+:root{
+  --bg: #090909;
+  --muted-white: rgba(255,255,255,0.85);
+  --line: rgba(255,255,255,0.2);
+  --accent: #e50914;
+  --container-max: 1200px;
+}
+
+/* predictable sizing */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+/* Outer footer wrapper */
+.footer {
+  width: 100%;
+  background: var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 15px 200px;
+}
+
+/* center and limit width so huge padding doesn't stretch content */
+.footer .section-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* thin dividing line */
+.footer-line {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  margin-bottom: 25px;
+}
+
+/* main content area: use grid so it collapses nicely */
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  width: 100%;
+}
+
+/* socials wrapper */
+.footer-socials {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  flex-wrap: wrap; /* allows wrapping on small screens */
+}
+
+/* each link style */
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 15px;
+  transition: opacity 0.2s ease, transform 0.12s ease;
+}
+
+.footer-link:hover,
+.footer-link:focus {
+  opacity: 0.85;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* keyboard focus */
+.footer-link:focus-visible {
+  outline: 3px solid rgba(229,9,20,0.12);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* social icon */
+.footer-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+  object-fit: contain;
+}
+
+/* right side text (copyright / small print) */
+.footer-right {
+  opacity: 0.85;
+  font-size: 14px;
+  text-align: right;
+}
+
+/* ===== Responsive tweaks ===== */
+
+/* reduce paddings on large but not huge screens */
+@media (max-width: 1400px) {
+  .footer {
+    padding-left: 120px;
+    padding-right: 120px;
+  }
+}
+
+/* medium screens - stack content vertically and center */
+@media (max-width: 900px) {
+  .footer {
+    padding: 80px 40px;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .footer-right {
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .footer-socials {
+    justify-content: center;
+    gap: 28px;
+  }
+}
+
+/* small phones */
+@media (max-width: 600px) {
+  .footer {
+    padding: 60px 20px;
+  }
+
+  .footer-line { margin-bottom: 18px; }
+
+  .footer-socials { gap: 18px; }
+
+  .footer-link {
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .footer-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .footer-right {
+    font-size: 13px;
+  }
+}
+
+/* very small screens */
+@media (max-width: 360px) {
+  .footer { padding: 50px 12px; }
+  .footer-right { font-size: 12px; }
+}
